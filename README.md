@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sagaya Exam — Sistem Ujian Online Berbasis Token
 
-## Getting Started
+Platform ujian online sekolah berbasis **token unik** dengan akses peserta tanpa login akun rumit, penyimpanan jawaban otomatis (*auto-save*) real-time, timer berbasis server, serta dashboard lengkap untuk Superadmin, Admin Sekolah, Guru, dan Pengawas.
 
-First, run the development server:
+- **Live Demo:** https://sagaya-exam.vercel.app
+
+## Fitur Utama
+
+- **Akses Ujian Berbasis Token (`/ujian`, `/exam`):** Peserta masuk menggunakan token ujian dan identitas kartu, dilengkapi lobi ujian, timer server, dan halaman hasil.
+- **Panel Superadmin (`/superadmin`):** Manajemen multi-sekolah, ujian wilayah, kurasi bank soal, broadcast, keamanan sesi, dan audit log.
+- **Panel Admin Sekolah (`/admin`):** Pengelolaan tahun ajaran, semester, kelas, mapel, guru, siswa (termasuk impor massal), ruang & sesi ujian, jadwal, cetak kartu, berita acara, dan analitik.
+- **Panel Guru (`/guru`):** Bank soal, review soal, jadwal ujian, koreksi esai, analisis butir soal, dan laporan nilai.
+- **Panel Pengawas (`/pengawas`):** Precheck ruangan, presensi peserta, monitoring real-time, pencatatan insiden, dan pemulihan sesi (*recovery*).
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router) + React + TypeScript
+- **Backend & Database:** Supabase (`@supabase/supabase-js`)
+- **UI & Styling:** Tailwind CSS, Lucide Icons
+
+## Memulai Secara Lokal
+
+```bash
+npm install
+```
+
+Konfigurasikan kredensial Supabase pada file `.env.local`, lalu jalankan:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Skrip Tersedia
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Perintah | Deskripsi |
+| :--- | :--- |
+| `npm run dev` | Menjalankan server pengembangan Next.js |
+| `npm run build` | Membangun aplikasi untuk produksi |
+| `npm run start` | Menjalankan server produksi |
+| `npm run lint` | Menjalankan pemeriksaan ESLint |
